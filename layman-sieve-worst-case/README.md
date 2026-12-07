@@ -20,13 +20,14 @@ It started as a replication. On 27 November 2026 an AI agent posted a short proo
 
 | Path | What it shows |
 |---|---|
-| [entry.txt](entry.txt) | The OEIS submission. |
+| [entry.txt](entry.txt) | The draft of the OEIS entry. |
 | [note/note.pdf](note/note.pdf) | Four-page write-up: definitions, the automaton reduction and why the search is exact, the tables, and the growth conjecture. Source in [note/note.tex](note/note.tex). |
 | [search/worst_case.py](search/worst_case.py) | Exact search, pure Python. Readable reference version; practical up to n ≈ 12. |
 | [search/worst_case.cpp](search/worst_case.cpp) | Same algorithm in C++, used for n = 13..17. |
 | [results/exact_W.txt](results/exact_W.txt) | Output of the C++ run: each term, the peak search size and time. |
-| [search/single_bound.cpp](search/single_bound.cpp) | Lower bounds from one-point starting lists B = {m}. |
-| [results/single_point_bounds.txt](results/single_point_bounds.txt) | Those bounds for n ≤ 345. |
+| [search/single_bound.cpp](search/single_bound.cpp) | Lower bounds from one-point starting lists B = {m}, with m up to a chosen limit (3000 for the results file). |
+| [search/onepoint_all.cpp](search/onepoint_all.cpp) | The same bounds with every one-point list tried (all m ≤ T(n)). |
+| [results/single_point_bounds.txt](results/single_point_bounds.txt) | Those bounds for n ≤ 345. Both programs print this same file. |
 | [lean/A152009.lean](lean/A152009.lean) | Lean 4 + Mathlib proof of the 2n − 1 upper bound, from Layman's definition of the sieve. |
 | [replication/replicate_layman.py](replication/replicate_layman.py) | Independent checks: literal sieve vs. formula, OEIS data, and an earlier brute-force enumeration for n ≤ 10. |
 | [results/replication.txt](results/replication.txt) | Output of the replication script. |
@@ -43,7 +44,12 @@ Checks that the terms are right:
 
 ## What is not proven
 
-Beyond n = 17 there are only lower bounds. One-point lists reach 11 rounds at n = 21, 13 at n = 47, 15 at n = 104 and 17 at n = 230. That one-point lists are always worst is a pattern that holds for n ≤ 17, not a theorem.
+Beyond n = 17 the exact values are unknown.
+
+- From below: one-point lists reach 11 rounds at n = 21, 13 at n = 47, 15 at n = 104 and 17 at n = 230. Every one-point list was tried for n ≤ 345, so no one-point list does better there.
+- From above: two more rounds always lock in the next triangular number, so a(n+1) ≤ a(n) + 2 and a(n) ≤ 2n − 25 for n ≥ 17. The 2n − 1 bound is therefore reached only for n ≤ 3.
+
+That one-point lists are always worst is a pattern that holds for n ≤ 17, not a theorem.
 
 ## Reproduce
 
@@ -52,6 +58,14 @@ cd search
 python3 worst_case.py 10          # a(1..10), about 20 s
 clang++ -O3 -std=c++17 -o worst_case worst_case.cpp
 ./worst_case 15                   # a(1..15), about 2 min; n = 17 needs ~8 GB RAM
+clang++ -O2 -std=c++17 -o onepoint_all onepoint_all.cpp
+./onepoint_all 345                # every one-point list for n ≤ 345, about 35 s
 ```
 
+`./onepoint_all 345` prints exactly `results/single_point_bounds.txt`.
+
 The Lean file was checked with Lean v4.33.1 against the Mathlib pinned by google-deepmind/formal-conjectures in December 2026 (`lake env lean A152009.lean`, no `sorry`, standard axioms only).
+
+## AI assistance
+
+The programs, the Lean formalization, the note and the draft of the OEIS entry were produced with the assistance of Claude (Anthropic), an AI model, under my direction. Every stated value is checked by the programs in this folder, and the 2n − 1 bound is checked by Lean.

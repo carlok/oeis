@@ -25,7 +25,7 @@
 Iterating Layman's $(L)$-sieve transform from any admissible starting set fixes the first $n$
 triangular numbers after at most $2n-1$ rounds. We define $a(n)$ as the exact worst case over all
 starting sets and compute it for $n\le 17$:
-$1,3,5,5,7,7,7,7,7,9,9,9,9,9,9,9,9$. The bound $2n-1$ is attained only for $n\le 3$ in this range.
+$1,3,5,5,7,7,7,7,7,9,9,9,9,9,9,9,9$. The bound $2n-1$ is attained only for $n\le 3$.
 The computation reduces one pass of the sieve to a streaming automaton with two counters, which
 turns each value into an exact finite search. One-point starting sets give lower bounds for larger
 $n$, including $a(230)\ge 17$, and suggest that $a(n)$ grows logarithmically. We state this as a
@@ -115,6 +115,17 @@ If $B$ witnesses $D(n,r)$, then $\LST(B)$ is admissible by Lemma~\ref{lem:facts}
 $D(n,r-1)$. A disagreement inside $[1,T(n)]$ is also one inside $[1,T(n+1)]$.
 \end{proof}
 
+\begin{lemma}\label{lem:step}
+$a(n+1)\le a(n)+2$ for every $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $B$ be admissible and $r\ge a(n)+2$. Then $X=\LST^{r-2}(B)$ is admissible and
+$X\cap[1,T(n)]=\{T(1),\dots,T(n)\}$. The two-round step in the proof of Theorem~\ref{thm:WD} uses
+nothing else about $X$ (it is lemmas \texttt{step1} and \texttt{step2} of the Lean file
+\cite{repo}), so $\LST^{r}(B)=\LST^{2}(X)$ agrees with the triangular numbers on $[1,T(n+1)]$.
+\end{proof}
+
 \section{An exact finite search}
 
 By Lemma~\ref{lem:facts}(1), $\LST^{r}(B)\cap[1,T(n)]$ depends only on $B\cap[1,T(n)-r]$, so $D(n,r)$
@@ -171,6 +182,9 @@ $n$ & $a(n)$ & $2n-1$ & peak states & $n$ & $a(n)$ & $2n-1$ & peak states\\
 \label{tab:values}
 \end{table}
 
+With Lemma~\ref{lem:step}, the table gives $a(n)\le 2n-3$ for $n\ge4$ and $a(n)\le 2n-25$ for
+$n\ge17$. In particular the bound of Theorem~\ref{thm:WD} is attained only for $n\le3$.
+
 \begin{remark}
 For $B=\{2\}$ the iterates begin $\{1,2,4,6,\dots\}$, $\{1,4,10,22,\dots\}$, $\{1,3,6,9,\dots\}$.
 The second iterate misses $3$, so $a(2)\ge3=2\cdot2-1$.
@@ -179,9 +193,12 @@ The second iterate misses $3$, so $a(2)\ge3=2\cdot2-1$.
 \section{Lower bounds and growth}
 
 One-point sets $B=\{m\}$ are cheap to iterate for large $n$, and every lower bound for $a(n)$ in
-Table~\ref{tab:values} is attained by such a set. Scanning $m\le 3000$ with $T(n)\le 60{,}000$ gives the
-first $n$ at which a one-point set reaches each odd value (Table~\ref{tab:jumps}). Each entry was
-rechecked with a direct implementation of Lemma~\ref{lem:orbit}.
+Table~\ref{tab:values} is attained by such a set. For a given $n$ only finitely many $m$ matter: by
+Lemma~\ref{lem:facts}(1) the iterates $\LST^{r}(\{m\})$, $r\ge1$, do not depend on $m$ on
+$[1,T(n)]$ once $m\ge T(n)$. Scanning every $m\le T(345)$ therefore gives the exact worst case over
+one-point sets for each $n\le345$, and with it the first $n$ at which a one-point set reaches each
+odd value (Table~\ref{tab:jumps}). Each entry was rechecked with a direct implementation of
+Lemma~\ref{lem:orbit}.
 
 \begin{table}[ht]
 \centering

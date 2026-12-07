@@ -15,6 +15,7 @@ The OEIS is the reference; this repository is the workbench. Each folder holds o
 - `entry.txt` is the submission in OEIS internal format. Once the sequence has an A-number, the OEIS version is authoritative and this file is kept for history.
 - Terms listed in `%S` are proven. Lower or upper bounds beyond them are labelled as bounds, never as terms.
 - Every search writes its raw output to `results/`, so you can check a term without rerunning hours of computation.
+- Where AI assistance was used, the folder's README says what it was used for and how the results were checked.
 
 ## License
 

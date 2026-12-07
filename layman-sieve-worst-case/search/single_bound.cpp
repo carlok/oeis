@@ -3,8 +3,10 @@
 // prefix on [1, T(k)] differs from the triangular numbers. Any such round r gives
 // W(k) >= r + 1 (the tail of B beyond N is irrelevant on the decided range).
 //
-// Build: clang++ -O3 -std=c++17 -o interval_bound interval_bound.cpp
-// Run:   ./interval_bound N AMAX KMAX ROUNDS
+// Build: clang++ -O3 -std=c++17 -o single_bound single_bound.cpp
+// Run:   ./single_bound N AMAX KMAX ROUNDS          intervals B = {a..b} with a <= AMAX
+//        ./single_bound N AMAX KMAX ROUNDS single   one-point sets B = {a} only
+// results/single_point_bounds.txt is the output of: ./single_bound 60000 3000 345 40 single
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
