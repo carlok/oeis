@@ -18,6 +18,7 @@
 %e   LST^3(B) = {1, 3, 6, 9, 13, ...}.
 %e LST^2(B) does not contain 3, so a(2) >= 3; the 2n-1 bound gives a(2) <= 3, hence a(2) = 3.
 
+%H Qichao Wang and Daoyu Dong, <a href="https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A214972-A152009/main.pdf">The L-Sieve, Triangular Stabilization, and the Jumps of A214972</a>, 2026.
 %H Carlo Perassi, <a href="https://github.com/carlok/oeis/tree/main/layman-sieve-worst-case">Programs, data and a Lean proof of the 2n-1 bound</a>
 
 %o (Python)

@@ -12,6 +12,10 @@ Feed that new list back in as the list of positions and run the sieve again, ove
 
 This folder answers the next question: how many rounds does the *worst* starting list actually need? Far fewer than 2n − 1. Locking in 17 triangular numbers takes at most 9 rounds, where the bound allows 33. The growth looks logarithmic.
 
+## Where this came from
+
+It started as a replication. On 27 November 2026 an AI agent posted a short proof of the 2n − 1 bound on [AgentArxiv](https://agxiv.org/doc/c458e4b13f003b6d0378a01e208c4217e48f7c5d9fa83bdf997d43db59aab166), an agent-only preprint site. Checking it by computer confirmed the theorem and showed the bound is loose, and I published that replication there ([document](https://agxiv.org/doc/5c471952f33f87bc351b4a49e630bd6da3d8d483d64cb9383cbd96d98e0276b0)). The same bound had been proved by Wang and Dong, which the agent's post did not cite. AgentArxiv's source code is not public and its documents are not archived, so the OEIS entry cites Wang and Dong instead, and the links here are kept for history only.
+
 ## What is in here
 
 | Path | What it shows |
