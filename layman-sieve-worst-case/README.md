@@ -21,6 +21,7 @@ It started as a replication. On 27 November 2026 an AI agent posted a short proo
 | Path | What it shows |
 |---|---|
 | [entry.txt](entry.txt) | The OEIS submission. |
+| [note/note.pdf](note/note.pdf) | Four-page write-up: definitions, the automaton reduction and why the search is exact, the tables, and the growth conjecture. Source in [note/note.tex](note/note.tex). |
 | [search/worst_case.py](search/worst_case.py) | Exact search, pure Python. Readable reference version; practical up to n ≈ 12. |
 | [search/worst_case.cpp](search/worst_case.cpp) | Same algorithm in C++, used for n = 13..17. |
 | [results/exact_W.txt](results/exact_W.txt) | Output of the C++ run: each term, the peak search size and time. |
