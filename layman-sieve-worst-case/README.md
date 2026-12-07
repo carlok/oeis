@@ -1,0 +1,52 @@
+# How slowly can Layman's sieve settle?
+
+**Sequence:** 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, 9, 9, 9, 9, 9, 9 (n = 1..17, all proven)
+**OEIS:** pending (draft in [entry.txt](entry.txt))
+**Related:** [A152009](https://oeis.org/A152009), [A000217](https://oeis.org/A000217)
+
+## The idea in plain terms
+
+Start with 1, 2, 3, 4, … and a list of positions, say {2, 5}. Write down the first number. Cross out whatever sits in positions 2 and 5 of what is left. Take the new first number and repeat. The numbers you wrote down form a new list.
+
+Feed that new list back in as the list of positions and run the sieve again, over and over. In 2008 John Layman noticed that, wherever you start, this settles on the triangular numbers 1, 3, 6, 10, 15, …. It has since been proved (Wang and Dong, 2026) that the first n triangular numbers are locked in after at most 2n − 1 rounds.
+
+This folder answers the next question: how many rounds does the *worst* starting list actually need? Far fewer than 2n − 1. Locking in 17 triangular numbers takes at most 9 rounds, where the bound allows 33. The growth looks logarithmic.
+
+## What is in here
+
+| Path | What it shows |
+|---|---|
+| [entry.txt](entry.txt) | The OEIS submission. |
+| [search/worst_case.py](search/worst_case.py) | Exact search, pure Python. Readable reference version; practical up to n ≈ 12. |
+| [search/worst_case.cpp](search/worst_case.cpp) | Same algorithm in C++, used for n = 13..17. |
+| [results/exact_W.txt](results/exact_W.txt) | Output of the C++ run: each term, the peak search size and time. |
+| [search/single_bound.cpp](search/single_bound.cpp) | Lower bounds from one-point starting lists B = {m}. |
+| [results/single_point_bounds.txt](results/single_point_bounds.txt) | Those bounds for n ≤ 345. |
+| [lean/A152009.lean](lean/A152009.lean) | Lean 4 + Mathlib proof of the 2n − 1 upper bound, from Layman's definition of the sieve. |
+| [replication/replicate_layman.py](replication/replicate_layman.py) | Independent checks: literal sieve vs. formula, OEIS data, and an earlier brute-force enumeration for n ≤ 10. |
+| [results/replication.txt](results/replication.txt) | Output of the replication script. |
+
+## How the terms are proved
+
+One pass of the sieve can be computed by reading the starting list's membership bit by bit, keeping only two counters. Chaining r passes gives a small state machine. "Can any starting list break the first n triangular numbers at round r?" becomes a reachability question, settled by breadth-first search with duplicate states merged. a(n) is the first r where the answer is no.
+
+Checks that the terms are right:
+
+- The Python and C++ searches agree for n ≤ 12.
+- For n ≤ 10, a separate brute-force enumeration in `replication/` gives the same values.
+- The lower bounds were rerun with the plain sieve on concrete starting lists: B = {2}, {3}, {7}, {7} fail at round a(n) − 1 for n = 2, 3, 5, 10. A failure among the first m triangular numbers is also a failure among the first n for n ≥ m, so these cover every n ≤ 17.
+
+## What is not proven
+
+Beyond n = 17 there are only lower bounds. One-point lists reach 11 rounds at n = 21, 13 at n = 47, 15 at n = 104 and 17 at n = 230. That one-point lists are always worst is a pattern that holds for n ≤ 17, not a theorem.
+
+## Reproduce
+
+```bash
+cd search
+python3 worst_case.py 10          # a(1..10), about 20 s
+clang++ -O3 -std=c++17 -o worst_case worst_case.cpp
+./worst_case 15                   # a(1..15), about 2 min; n = 17 needs ~8 GB RAM
+```
+
+The Lean file was checked with Lean v4.33.1 against the Mathlib pinned by google-deepmind/formal-conjectures in December 2026 (`lake env lean A152009.lean`, no `sorry`, standard axioms only).

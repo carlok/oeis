@@ -1,0 +1,45 @@
+Replication: Layman's sieve -> triangular numbers
+python 3.14.7
+
+[1] literal sieve vs orbit formula F(j)=1+c(j): 300/300 agree
+
+[2] OEIS test vectors
+    PASS  A152009 data (26 terms)
+    PASS  A155506 eigen LST(A)=A/2 (37 terms)
+    PASS  T fixed point on [1,5001]
+    PASS  Layman x(1..7) illustration (63 comparable terms)
+
+[3] image of one sieve pass (all B ⊆ [1,L-1], L=2..16)
+    image == 'starts at 1, nondecreasing gaps' for all L: True  (L=16: 684 distinct images)
+
+[4] exhaustive over every B (via [3]), k = 2..10
+    k  round-1 sets  violations>=2k-1  persistence-breaks  'no' at 2k-2  witness confirmed
+    2             2                 0                   0             1  yes
+    3             4                 0                   0             1  yes
+    4            12                 0                   0             0  -
+    5            45                 0                   0             0  -
+    6           195                 0                   0             0  -
+    7           915                 0                   0             0  -
+    8          4508                 0                   0             0  -
+    9         23025                 0                   0             0  -
+   10        120770                 0                   0             0  -
+
+[5] random + structured B on [1,2000]: 68 cases, k<=62, rounds 0..127
+    violations of 'prefix k from round 2k-1': 0
+    prefix lost after appearing: 0
+    worst first-stable round seen vs bound 2k-1: k=1: 1/1, k=2: 3/3, k=3: 5/5, k=5: 7/9, k=10: 9/19, k=20: 9/39, k=40: 11/79, k=62: 13/123
+
+[6] exact worst case W(k) over every valid B (first round from which prefix k holds)
+     k  W(k)  bound 2k-1  witness B0 ∩ [1,m] (confirmed by direct run)
+     1     1           1  any B0 without 1 (round 0 lacks T(1))
+     2     3           3  ok  {}
+     3     5           5  ok  {}
+     4     5           7  ok  {3,4,5,6}
+     5     7           9  ok  {7,8,9}
+     6     7          11  ok  {4,5,6,7,8,9,10,11,12,13,14,15}
+     7     7          13  ok  {3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22}
+     8     7          15  ok  {3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30}
+     9     7          17  ok  {3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39}
+    10     9          19  ok  {8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47}
+
+done in 74.3s
