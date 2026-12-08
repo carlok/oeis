@@ -1,0 +1,24 @@
+# Output of search/worst_case_check.rs (Rust), 11 threads. Lines starting with $ are the commands.
+# Peak memory: 6.6 GB for the first run, 11.0 GB for the second.
+
+$ ./worst_case_check table 17
+a(1) = 1   peak_states=1   0.0s
+a(2) = 3   peak_states=1   0.0s
+a(3) = 5   peak_states=2   0.0s
+a(4) = 5   peak_states=27   0.0s
+a(5) = 7   peak_states=117   0.0s
+a(6) = 7   peak_states=970   0.0s
+a(7) = 7   peak_states=5351   0.0s
+a(8) = 7   peak_states=22477   0.1s
+a(9) = 7   peak_states=79558   0.1s
+a(10) = 9   peak_states=201616   0.3s
+a(11) = 9   peak_states=593942   0.4s
+a(12) = 9   peak_states=1608800   0.7s
+a(13) = 9   peak_states=4070608   1.6s
+a(14) = 9   peak_states=9739889   3.8s
+a(15) = 9   peak_states=22213917   9.5s
+a(16) = 9   peak_states=48597246   24.0s
+a(17) = 9   peak_states=102507673   81.0s
+
+$ ./worst_case_check decide 18 9
+n=18 r=9: no B is wrong at this round   peak_states=209284394   216.6s

@@ -6,7 +6,8 @@
 // Build: clang++ -O3 -std=c++17 -o single_bound single_bound.cpp
 // Run:   ./single_bound N AMAX KMAX ROUNDS          intervals B = {a..b} with a <= AMAX
 //        ./single_bound N AMAX KMAX ROUNDS single   one-point sets B = {a} only
-// results/single_point_bounds.txt is the output of: ./single_bound 60000 3000 345 40 single
+// The first 345 lines of results/single_point_bounds.txt are the output of:
+//        ./single_bound 60000 3000 345 40 single
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
