@@ -1,6 +1,6 @@
 # How slowly can Layman's sieve settle?
 
-**Sequence:** 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, 9, 9, 9, 9, 9, 9, 9 (n = 1..18, all proven)
+**Sequence:** 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, 9, 9, 9, 9, 9, 9, 9 (n = 1..18, all proven; since December 2026 every term can be computed, see [below](#one-point-lists-are-always-worst))
 **OEIS:** pending (draft in [entry.txt](entry.txt))
 **Related:** [A152009](https://oeis.org/A152009), [A000217](https://oeis.org/A000217)
 
@@ -29,6 +29,8 @@ It started as a replication. On 27 November 2026 an AI agent posted a short proo
 | [results/exact_W_check.txt](results/exact_W_check.txt) | Output of the Rust runs: the same 17 terms with the same peak search sizes, then the run that settles n = 18. |
 | [search/single_bound.cpp](search/single_bound.cpp) | Lower bounds from one-point starting lists B = {m}, with m up to a chosen limit. The first version of these bounds: with m ≤ 3000 it prints the first 345 lines of the results file. |
 | [search/onepoint_all.cpp](search/onepoint_all.cpp) | The same bounds with every one-point list tried (all m ≤ T(n)). Multi-threaded. |
+| [search/empty_orbit.cpp](search/empty_orbit.cpp) | a(n) for every n up to a limit, from Wang and Dong's reduction to the empty set (see below). |
+| [results/empty_orbit.txt](results/empty_orbit.txt) | Its output up to n = 28000: the first n for each value. |
 | [results/single_point_bounds.txt](results/single_point_bounds.txt) | Those bounds for n ≤ 1125, with every one-point list tried: the output of `./onepoint_all 1125`. |
 | [lean/A152009.lean](lean/A152009.lean) | Lean 4 + Mathlib proof of the 2n − 1 upper bound, from Layman's definition of the sieve. |
 | [replication/replicate_layman.py](replication/replicate_layman.py) | Independent checks: literal sieve vs. formula, OEIS data, and an earlier brute-force enumeration for n ≤ 10. |
@@ -46,14 +48,22 @@ Checks that the terms are right:
 - For n ≤ 10, a separate brute-force enumeration in `replication/` gives the same values.
 - The lower bounds were rerun with the plain sieve on concrete starting lists: B = {2}, {3}, {7}, {7} fail at round a(n) − 1 for n = 2, 3, 5, 10. A failure among the first m triangular numbers is also a failure among the first n for n ≥ m, so these cover every n ≤ 18.
 
-## What is not proven
+## One-point lists are always worst
 
-Beyond n = 18 the exact values are unknown.
+After reading this folder, Wang and Dong proved that one-point starting lists are always a worst case ([their reply](https://github.com/dongxuelian2/oeis-papers/issues/36#issuecomment-7904528645), 21 December 2026; they plan to add it to the next revision of their paper). The idea: compare two sets by how many members each has in every initial interval 1..x. One pass of the sieve reverses this order. The empty set is below every set, and its first iterate, all the positive integers, is above every set. So at every round, any iterate lies between two consecutive iterates of the empty set, and once those two agree with the triangular numbers up to T(n), so does everything between them. A one-point list {m} with m > T(n) behaves exactly like the empty set up to T(n), so the bound is reached.
 
-- From below: one-point lists reach 11 rounds at n = 21, 13 at n = 47, 15 at n = 104, 17 at n = 230, 19 at n = 509 and 21 at n = 1122. Every one-point list was tried for n ≤ 1125, so no one-point list does better there.
-- From above: two more rounds always lock in the next triangular number, so a(n+1) ≤ a(n) + 2 and a(n) ≤ 2n − 27 for n ≥ 18. The 2n − 1 bound is therefore reached only for n ≤ 3.
+So a(n) is the first round at which the iterates of the empty set get T(1), …, T(n) right, and it takes one pass per round to compute. [search/empty_orbit.cpp](search/empty_orbit.cpp) does it up to n = 28000 in about 5 seconds:
 
-That one-point lists are always worst is a pattern that holds for n ≤ 18, not a theorem.
+| a(n) | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| from n = | 1 | 2 | 3 | 5 | 10 | 21 | 47 | 104 | 230 | 509 | 1122 | 2462 | 5385 | 11740 | 25526 |
+
+This agrees with the exhaustive searches for n ≤ 18 and with the one-point scan at every n ≤ 1125. Wang and Dong found the jumps at 2462, 5385 and 11740; the one at 25526 comes from this program. The note and the draft entry were written before the proof, so they still state it as a conjecture (Conjecture 9(2) of the note).
+
+## What is still open
+
+- **Growth.** Every value is now known, but no one has proved that a(n) grows like log n. From n = 21 on, each jump position is 2.24, 2.21, 2.21, 2.21, 2.20, 2.19, 2.19, 2.18 and 2.17 times the previous one. The ratio is falling slowly, so even the constant 2.2 in the note's conjecture is uncertain.
+- **Parity.** Every value is odd. There is no proof of that either.
 
 ## Reproduce
 
@@ -68,9 +78,11 @@ rustc -O -C target-cpu=native -o worst_case_check worst_case_check.rs
 clang++ -O2 -std=c++17 -o onepoint_all onepoint_all.cpp
 ./onepoint_all 345                # the first 345 lines of the results file, a few seconds
 ./onepoint_all 1125               # every one-point list for n ≤ 1125, about 17 min on 11 cores
+clang++ -O2 -std=c++17 -o empty_orbit empty_orbit.cpp
+./empty_orbit 28000               # every a(n) for n ≤ 28000, about 5 s, 1.2 GB RAM
 ```
 
-`./onepoint_all 1125` prints exactly `results/single_point_bounds.txt`.
+`./onepoint_all 1125` prints exactly `results/single_point_bounds.txt`, and `./empty_orbit 28000` prints exactly `results/empty_orbit.txt`.
 
 The Lean file was checked with Lean v4.33.1 against the Mathlib pinned by google-deepmind/formal-conjectures in December 2026 (`lake env lean A152009.lean`, no `sorry`, standard axioms only).
 

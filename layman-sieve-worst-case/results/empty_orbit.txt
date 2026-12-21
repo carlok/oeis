@@ -1,0 +1,15 @@
+a(n) = 1 from n = 1
+a(n) = 3 from n = 2
+a(n) = 5 from n = 3
+a(n) = 7 from n = 5
+a(n) = 9 from n = 10
+a(n) = 11 from n = 21
+a(n) = 13 from n = 47
+a(n) = 15 from n = 104
+a(n) = 17 from n = 230
+a(n) = 19 from n = 509
+a(n) = 21 from n = 1122
+a(n) = 23 from n = 2462
+a(n) = 25 from n = 5385
+a(n) = 27 from n = 11740
+a(n) = 29 from n = 25526
