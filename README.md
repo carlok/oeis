@@ -8,7 +8,7 @@ The OEIS is the reference; this repository is the workbench. Each folder holds o
 
 | Folder | Sequence | OEIS | Status |
 |---|---|---|---|
-| [layman-sieve-worst-case](layman-sieve-worst-case/) | Worst-case iterations of Layman's (L)-sieve needed to fix the first n triangular numbers: 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, … | pending | drafted, not yet submitted |
+| [layman-sieve-worst-case](layman-sieve-worst-case/) | Worst-case iterations of Layman's (L)-sieve needed to fix the first n triangular numbers: 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, … | none | draft only, not planned for submission |
 
 ## Conventions
 
