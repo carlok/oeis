@@ -2,13 +2,13 @@
 
 Sequences I compute for the [OEIS](https://oeis.org/), with the code, data and proofs behind each one.
 
-The OEIS is the reference; this repository is the workbench. Each folder holds one sequence: the entry as submitted, a plain-language explanation, the programs that produced the terms, and the raw output. Anything I claim in an entry should be reproducible from its folder.
+The OEIS is the reference; this repository is the workbench. Each folder holds one sequence: the entry (as submitted, or as a draft), a plain-language explanation, the programs that produced the terms, and the raw output. Anything I claim in an entry should be reproducible from its folder.
 
 ## Entries
 
 | Folder | Sequence | OEIS | Status |
 |---|---|---|---|
-| [layman-sieve-worst-case](layman-sieve-worst-case/) | Worst-case iterations of Layman's (L)-sieve needed to fix the first n triangular numbers: 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, … | none | draft only, not planned for submission |
+| [layman-sieve-worst-case](layman-sieve-worst-case/) | Worst-case iterations of Layman's (L)-sieve needed to fix the first n triangular numbers: 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, … | none | draft only; handed over to Wang and Dong ([issue](https://github.com/dongxuelian2/oeis-papers/issues/36)) |
 
 ## Conventions
 

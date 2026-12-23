@@ -1,7 +1,7 @@
 # How slowly can Layman's sieve settle?
 
 **Sequence:** 1, 3, 5, 5, 7, 7, 7, 7, 7, 9, 9, 9, 9, 9, 9, 9, 9, 9 (n = 1..18, all proven; since December 2026 every term can be computed, see [below](#one-point-lists-are-always-worst))
-**OEIS:** not submitted, and no submission is planned. [entry.txt](entry.txt) is a draft that anyone may use.
+**OEIS:** not submitted, and I do not plan to submit it. I handed the result over to Wang and Dong ([issue](https://github.com/dongxuelian2/oeis-papers/issues/36)). [entry.txt](entry.txt) is a draft that anyone may use.
 **Related:** [A152009](https://oeis.org/A152009), [A000217](https://oeis.org/A000217)
 
 ## The idea in plain terms
